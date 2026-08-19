@@ -1,0 +1,24 @@
+III. Multiple-Choice Questions (MCQ) with Multiple Correct Answers
+
+1. Which of these are core components of an Android application?
+[x] Services
+[x] Content Providers
+[x] Activities
+
+2. The AndroidManifest.xml file is responsible for?
+[x] Setting app permissions
+[x] Declaring application components
+
+3. What can a Service do in Android?
+[x] Handle network downloads in background
+[x] Play music while the user is in another app
+[x] Perform long-running background tasks
+
+4. What is the role of an Adapter in Android?
+[x] Adapts data to individual list items
+[x] Acts as a bridge between View and data
+
+5. Which of these are components of a RecyclerView?
+[x] Adapter
+[x] LayoutManager
+[x] ViewHolder

@@ -1,0 +1,161 @@
+Task 1: Create a simple Kotlin data class Product
+(Code for Product.kt)
+
+package com.example.studentattendancetracking
+
+data class Product(val name: String, val price: String) {
+    override fun toString(): String {
+        return name
+    }
+}
+
+
+Task 2, 4, and 5: Create ListView, Use Explicit Intent, and Add Lifecycle Logs
+(Code for MainActivity.kt)
+
+package com.example.studentattendancetracking
+
+import android.content.Intent
+import android.os.Bundle
+import android.util.Log
+import android.widget.ArrayAdapter
+import android.widget.ListView
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+
+class MainActivity : AppCompatActivity() {
+
+    private val TAG = "MainActivityLog"
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_main)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
+        val products = listOf(
+            Product("Apple", "$1.00"),
+            Product("Banana", "$0.50"),
+            Product("Cherry", "$2.00"),
+            Product("Date", "$3.00"),
+            Product("Elderberry", "$4.00")
+        )
+
+        val listView = findViewById<ListView>(R.id.listView)
+        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, products)
+        listView.adapter = adapter
+
+        listView.setOnItemClickListener { _, _, position, _ ->
+            val selectedProduct = products[position]
+            val intent = Intent(this, DetailActivity::class.java).apply {
+                putExtra("PRODUCT_NAME", selectedProduct.name)
+                putExtra("PRODUCT_PRICE", selectedProduct.price)
+            }
+            startActivity(intent)
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        Log.d(TAG, "onStart: MainActivity started")
+    }
+
+    override fun onStop() {
+        super.onStop()
+        Log.d(TAG, "onStop: MainActivity stopped")
+    }
+}
+
+(Code for activity_main.xml layout)
+
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <ListView
+        android:id="@+id/listView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+Task 3 and 5: Create DetailActivity and Add Lifecycle Logs
+(Code for DetailActivity.kt)
+
+package com.example.studentattendancetracking
+
+import android.os.Bundle
+import android.util.Log
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+
+class DetailActivity : AppCompatActivity() {
+
+    private val TAG = "DetailActivityLog"
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_detail)
+
+        val name = intent.getStringExtra("PRODUCT_NAME")
+        val price = intent.getStringExtra("PRODUCT_PRICE")
+
+        val tvName = findViewById<TextView>(R.id.tvProductName)
+        val tvPrice = findViewById<TextView>(R.id.tvProductPrice)
+
+        tvName.text = name ?: "Unknown"
+        tvPrice.text = price ?: "Unknown"
+    }
+
+    override fun onStart() {
+        super.onStart()
+        Log.d(TAG, "onStart: DetailActivity started")
+    }
+
+    override fun onStop() {
+        super.onStop()
+        Log.d(TAG, "onStop: DetailActivity stopped")
+    }
+}
+
+(Code for activity_detail.xml layout)
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tvProductName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:id="@+id/tvProductPrice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="20sp" />
+
+</LinearLayout>
